@@ -59,7 +59,7 @@ async function loadProfile() {
     return;
   }
 
-  document.title = `${tech.fullName} — Fundi Kijanjani`;
+  document.title = `${tech.fullName} — Fundi Kiganjani`;
   const categoryMap = Object.fromEntries(categories.map((c) => [c.id, c]));
   const stats = computeRatingStats(reviews);
   const loc = [tech.city, tech.district, tech.region, tech.country || 'Tanzania'].filter(Boolean).join(', ');

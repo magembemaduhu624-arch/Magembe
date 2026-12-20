@@ -194,7 +194,7 @@ export async function mountAdminDashboard(authState) {
     };
 
     contentEl.querySelectorAll('[data-verify]').forEach((b) => b.addEventListener('click', () => {
-      act(b.getAttribute('data-verify'), { verificationStatus: 'verified', verificationNotes: 'Verified by administrator.' }, 'Profile Verified', 'Congratulations! Your technician profile is now verified on Fundi Kijanjani.', 'verify_technician');
+      act(b.getAttribute('data-verify'), { verificationStatus: 'verified', verificationNotes: 'Verified by administrator.' }, 'Profile Verified', 'Congratulations! Your technician profile is now verified on Fundi Kiganjani.', 'verify_technician');
     }));
     contentEl.querySelectorAll('[data-reject]').forEach((b) => b.addEventListener('click', async () => {
       const reason = await promptAction({

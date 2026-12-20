@@ -65,9 +65,9 @@ function renderHeader(activeNav) {
   host.innerHTML = `
     <header class="site-header">
       <div class="header-inner">
-        <a href="index.html" class="brand-link" aria-label="Fundi Kijanjani Home">
+        <a href="index.html" class="brand-link" aria-label="Fundi Kiganjani Home">
           ${brandLogoSvg('brand-logo-svg')}
-          <span>Fundi <span class="brand-accent">Kijanjani</span></span>
+          <span>Fundi <span class="brand-accent">Kiganjani</span></span>
         </a>
 
         <nav class="main-nav" aria-label="Primary navigation">
@@ -89,7 +89,7 @@ function renderHeader(activeNav) {
     <div class="mobile-drawer" id="fk-mobile-drawer" hidden>
       <div class="mobile-drawer-panel">
         <div class="mobile-drawer-header">
-          <a href="index.html" class="brand-link">${brandLogoSvg('brand-logo-svg')}<span>Fundi <span class="brand-accent">Kijanjani</span></span></a>
+          <a href="index.html" class="brand-link">${brandLogoSvg('brand-logo-svg')}<span>Fundi <span class="brand-accent">Kiganjani</span></span></a>
           <button type="button" class="icon-btn" id="fk-mobile-close" aria-label="Close menu">${icon('x', 20)}</button>
         </div>
         ${links.map((l) => `
@@ -266,7 +266,7 @@ function renderFooter() {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a href="index.html" class="footer-brand">${brandLogoSvg('brand-logo-svg')}<span>Fundi Kijanjani</span></a>
+            <a href="index.html" class="footer-brand">${brandLogoSvg('brand-logo-svg')}<span>Fundi Kiganjani</span></a>
             <p class="text-sm" style="max-width:34ch;color:#94a3b8;">
               Find a Technician. Fix Your Device. With Confidence. Connecting customers across Tanzania with registered electronics repair specialists.
             </p>
@@ -300,7 +300,7 @@ function renderFooter() {
           </div>
         </div>
         <div class="footer-bottom">
-          <span>&copy; ${new Date().getFullYear()} Fundi Kijanjani. All rights reserved.</span>
+          <span>&copy; ${new Date().getFullYear()} Fundi Kiganjani. All rights reserved.</span>
           <button type="button" class="theme-toggle-btn" id="fk-footer-theme-btn">
             ${icon(theme === 'dark' ? 'sun' : 'moon', 15)}
             <span>${theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>

@@ -1,4 +1,4 @@
-# Fundi Kijanjani — Production Deployment & Configuration Guide
+# Fundi Kiganjani — Production Deployment & Configuration Guide
 
 ## 1. Architecture Overview
 - **Frontend**: Pure HTML5, CSS3, and Vanilla JavaScript (ES6+ modules) bundled with Vite as a multi-page application (zero frontend frameworks).

@@ -62,7 +62,7 @@ async function loadHomepageData() {
       <div class="empty-state">
         ${icon('wrench', 38)}
         <h3>No technicians registered yet</h3>
-        <p>Fundi Kijanjani only displays genuine registered technician profiles. Be among the first electronics specialists to publish your services and receive customer requests.</p>
+        <p>Fundi Kiganjani only displays genuine registered technician profiles. Be among the first electronics specialists to publish your services and receive customer requests.</p>
         <a href="technician-register.html" class="btn btn-primary">Register as a Technician</a>
       </div>
     `;

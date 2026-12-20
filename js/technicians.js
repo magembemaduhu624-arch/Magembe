@@ -22,7 +22,7 @@ export function renderAvailabilityBadge(state = 'unavailable') {
 
 export function renderVerificationLabel(status) {
   if (status === 'verified') {
-    return `<span class="verified-label" title="Verified by Fundi Kijanjani Admin">${icon('check-circle', 15)}<span>Verified</span></span>`;
+    return `<span class="verified-label" title="Verified by Fundi Kiganjani Admin">${icon('check-circle', 15)}<span>Verified</span></span>`;
   }
   if (status === 'pending') {
     return `<span class="text-xs text-muted">Pending verification</span>`;

@@ -90,7 +90,7 @@ document.getElementById('cust-reg-form')?.addEventListener('submit', async (e) =
     }
 
     await createCustomerRecords(user, { fullName, phone, email: email || user.email || '' });
-    showToast('Welcome to Fundi Kijanjani! Your customer account is ready.', 'success');
+    showToast('Welcome to Fundi Kiganjani! Your customer account is ready.', 'success');
     window.location.href = 'customer-dashboard.html';
   } catch (err) {
     showErr(parseReadableError(err));

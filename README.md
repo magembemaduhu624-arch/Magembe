@@ -1,6 +1,6 @@
-# Fundi Kijanjani — Mwongozo wa Kufungua ZIP na Kuendesha Mradi
+# Fundi Kiganjani — Mwongozo wa Kufungua ZIP na Kuendesha Mradi
 
-Mradi huu wa **Fundi Kijanjani** (HTML5, CSS3, Vanilla JavaScript ES6+ na Firebase) uko tayari kufunguliwa (extract) na kuendeshwa mara moja.
+Mradi huu wa **Fundi Kiganjani** (HTML5, CSS3, Vanilla JavaScript ES6+ na Firebase) uko tayari kufunguliwa (extract) na kuendeshwa mara moja.
 
 ## Yaliyomo Kwenye Faili la ZIP
 - **Kurasa za HTML (12):** `index.html`, `find-technician.html`, `technician-profile.html`, `technician-register.html`, `customer-register.html`, `login.html`, `service-request.html`, `customer-dashboard.html`, `technician-dashboard.html`, `admin-dashboard.html`, `privacy.html`, `terms.html`.
