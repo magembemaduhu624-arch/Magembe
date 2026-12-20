@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account record storing identity, role, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["customer", "technician", "admin"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 1024 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "darkMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "fullName", "status", "createdAt", "updatedAt"]
+    },
+    "Technician": {
+      "title": "Technician",
+      "description": "Public technician marketplace profile (excludes private residential address unless consented).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1024 },
+        "mainCategory": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "categories": { "type": "array", "description": "Up to 13 category IDs/slugs." },
+        "yearsExperience": { "type": "integer", "description": "0 to 60 years." },
+        "description": { "type": "string", "maxLength": 2000 },
+        "skills": { "type": "array", "description": "Up to 20 skill tags." },
+        "country": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "showMapLocation": { "type": "boolean" },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "workingHours": { "type": "string", "maxLength": 120 },
+        "workingDays": { "type": "array", "description": "Up to 7 days." },
+        "serviceOptions": { "type": "object", "description": "Booleans: dropOff, homeVisit, pickup, delivery, remote." },
+        "startingPrice": { "type": "number" },
+        "pricingMethod": { "type": "string", "enum": ["fixed", "hourly", "inspection", "negotiable"] },
+        "currency": { "type": "string", "enum": ["TZS", "USD"] },
+        "availability": { "type": "string", "enum": ["available", "busy", "unavailable"] },
+        "availabilityUpdatedAt": { "type": "string", "format": "date-time" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected", "suspended"] },
+        "verificationNotes": { "type": "string", "maxLength": 500 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "publicPhone": { "type": "string", "maxLength": 30 },
+        "publicEmail": { "type": "string", "maxLength": 160 },
+        "publicWhatsapp": { "type": "string", "maxLength": 30 },
+        "contactPrefs": { "type": "object" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "profileCompletion": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "title", "mainCategory", "availability", "verificationStatus", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "TechnicianPrivate": {
+      "title": "TechnicianPrivate",
+      "description": "Isolated PII document storing exact address and private contact details for a technician.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "physicalAddress": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phone", "email", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Private customer profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "region": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "defaultAddress": { "type": "string", "maxLength": 300 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "phone", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Device repair category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nameSw": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Specific repair service offered by a technician.",
+      "type": "object",
+      "properties": {
+        "technicianId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "price": { "type": "number" },
+        "pricingMethod": { "type": "string", "enum": ["fixed", "hourly", "inspection", "negotiable"] },
+        "currency": { "type": "string", "enum": ["TZS", "USD"] },
+        "estimatedDuration": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["technicianId", "categoryId", "title", "pricingMethod", "currency", "active", "createdAt", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Customer repair booking and tracking record.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "technicianId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "technicianName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "deviceType": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "deviceBrand": { "type": "string", "maxLength": 80 },
+        "deviceModel": { "type": "string", "maxLength": 100 },
+        "problemDescription": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "deviceCondition": { "type": "string", "maxLength": 500 },
+        "photoUrls": { "type": "array", "description": "Up to 5 uploaded photo URLs." },
+        "serviceMethod": { "type": "string", "enum": ["drop_off", "home_visit", "pickup", "delivery", "remote"] },
+        "customerLocation": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "pickupLocation": { "type": "string", "maxLength": 240 },
+        "deliveryLocation": { "type": "string", "maxLength": 240 },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "awaiting_device",
+            "device_received",
+            "under_diagnosis",
+            "awaiting_customer_approval",
+            "repairing",
+            "ready_for_collection",
+            "out_for_delivery",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "technicianNotes": { "type": "string", "maxLength": 1000 },
+        "estimatedCost": { "type": "number" },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceCode",
+        "customerId",
+        "customerName",
+        "customerPhone",
+        "technicianId",
+        "technicianName",
+        "categoryId",
+        "deviceType",
+        "problemDescription",
+        "serviceMethod",
+        "customerLocation",
+        "status",
+        "reviewed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RequestMessage": {
+      "title": "RequestMessage",
+      "description": "Message exchanged between customer, technician, and admin inside a service request.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["customer", "technician", "admin"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "RequestEvent": {
+      "title": "RequestEvent",
+      "description": "Immutable status transition event in a service request timeline.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["customer", "technician", "admin"] },
+        "status": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorRole", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review tied 1:1 to a completed service request.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "technicianId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "integer", "description": "1 to 5 stars." },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "technicianResponse": { "type": "string", "maxLength": 800 },
+        "respondedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["published", "hidden", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "customerId", "customerName", "technicianId", "rating", "comment", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification delivered to a specific user.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "link": { "type": "string", "maxLength": 240 },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderId", "type", "title", "message", "isRead", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abuse, fraud, or complaint report submitted by a user for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["review", "technician", "request", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Publicly readable, admin-controlled marketplace configuration.",
+      "type": "object",
+      "properties": {
+        "supportPhone": { "type": "string", "maxLength": 30 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "supportHours": { "type": "string", "maxLength": 120 },
+        "maintenanceMode": { "type": "boolean" },
+        "allowNewRegistrations": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maintenanceMode", "allowNewRegistrations", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative activity audit record.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "action", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private account profiles and role ownership records."
+    },
+    "/admins/{adminId}": {
+      "schema": "object",
+      "description": "Server/admin registry of administrator UIDs."
+    },
+    "/technicians/{techId}": {
+      "schema": { "$ref": "#/entities/Technician" },
+      "description": "Public technician profiles discoverable in search."
+    },
+    "/technicians/{techId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/TechnicianPrivate" },
+      "description": "Isolated PII for technicians (owner and admin only)."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Private customer records (owner and admin only)."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Expandable electronics repair device categories."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Technician service catalog items."
+    },
+    "/serviceRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Repair booking requests shared strictly between customer, technician, and admin."
+    },
+    "/serviceRequests/{requestId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RequestMessage" },
+      "description": "In-request messages between customer, technician, and admin."
+    },
+    "/serviceRequests/{requestId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/RequestEvent" },
+      "description": "Immutable repair status timeline events."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified reviews keyed 1:1 by completed serviceRequest ID."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app notifications addressed to specific users."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "User-submitted complaints and abuse reports."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Marketplace-wide settings."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log records."
+    }
+  }
+}

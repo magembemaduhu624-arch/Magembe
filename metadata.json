@@ -1,0 +1,6 @@
+{
+  "name": "Fundi Kijanjani",
+  "description": "Production electronics repair marketplace connecting customers with verified technicians across Tanzania.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

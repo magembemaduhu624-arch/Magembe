@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Service — Fundi Kijanjani</title>
+  <meta name="description" content="Submit a real electronics repair service request directly to a registered Fundi Kijanjani technician." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main class="container">
+    <div class="request-layout">
+      <section class="card">
+        <div class="request-banner-head">
+          <div id="req-banner-icon"></div>
+          <div>
+            <h2>Omba Huduma / Request Service</h2>
+            <p>Fill in your device details and send your request directly to your selected technician.</p>
+          </div>
+        </div>
+
+        <div id="req-auth-warning" class="alert alert-warning mb-4" hidden>
+          <span>Please <a href="login.html?next=service-request.html" style="text-decoration:underline;font-weight:700;">sign in</a> or <a href="customer-register.html" style="text-decoration:underline;font-weight:700;">create a customer account</a> before submitting a service request.</span>
+        </div>
+
+        <form id="service-request-form" class="stack-4">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="sr-tech">Preferred Technician <span class="required">*</span></label>
+              <select id="sr-tech" class="select" required>
+                <option value="">Loading technicians...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sr-category">Service Category <span class="required">*</span></label>
+              <select id="sr-category" class="select" required>
+                <option value="">Select category</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="sr-tech-summary" class="alert alert-info" hidden></div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="sr-device-type">Device Type <span class="required">*</span></label>
+              <input id="sr-device-type" type="text" class="input" maxlength="100" required placeholder="e.g. Laptop, Smartphone, TV" />
+            </div>
+            <div class="field">
+              <label for="sr-brand">Device Brand</label>
+              <input id="sr-brand" type="text" class="input" maxlength="80" placeholder="e.g. HP, Samsung, Dell" />
+            </div>
+            <div class="field">
+              <label for="sr-model">Device Model (optional)</label>
+              <input id="sr-model" type="text" class="input" maxlength="100" placeholder="e.g. EliteBook 840 G5" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sr-problem">Problem Description (Maelezo ya Tatizo) <span class="required">*</span></label>
+            <textarea id="sr-problem" class="textarea" maxlength="2000" required placeholder="Describe what happened, symptoms, error messages, or parts damaged..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="sr-condition">Current Device Condition</label>
+            <input id="sr-condition" type="text" class="input" maxlength="500" placeholder="e.g. Powers on with cracked screen, liquid spill yesterday..." />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="sr-method">Preferred Service Method <span class="required">*</span></label>
+              <select id="sr-method" class="select" required>
+                <option value="">Select a technician first</option>
+              </select>
+              <span class="field-hint">Only options enabled by the selected technician are available.</span>
+            </div>
+            <div class="field">
+              <label for="sr-date">Preferred Appointment Date</label>
+              <input id="sr-date" type="date" class="input" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="sr-location">Your Location (Mahali Unapoipo) <span class="required">*</span></label>
+              <input id="sr-location" type="text" class="input" maxlength="240" required placeholder="e.g. Mwenge, Kinondoni, Dar es Salaam" />
+            </div>
+            <div class="field">
+              <label for="sr-phone">Contact Phone Number <span class="required">*</span></label>
+              <input id="sr-phone" type="tel" class="input mono" maxlength="30" required placeholder="e.g. 0712 345 678" />
+            </div>
+          </div>
+
+          <div id="sr-pickup-fields" class="form-grid-2" hidden>
+            <div class="field">
+              <label for="sr-pickup">Pickup Address / Landmark</label>
+              <input id="sr-pickup" type="text" class="input" maxlength="240" placeholder="Where should the technician collect the device?" />
+            </div>
+            <div class="field">
+              <label for="sr-delivery">Delivery Address After Repair</label>
+              <input id="sr-delivery" type="text" class="input" maxlength="240" placeholder="Same as pickup if left blank" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sr-photos">Device Photos (optional, up to 5 images, max 5MB each)</label>
+            <input id="sr-photos" type="file" class="input" accept="image/jpeg,image/png,image/webp" multiple style="padding:7px;" />
+            <div id="sr-photo-preview" class="photo-upload-preview"></div>
+          </div>
+
+          <div id="sr-error" class="alert alert-error" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="sr-submit-btn">Tuma Ombi / Submit Service Request</button>
+        </form>
+      </section>
+
+      <aside class="stack-4">
+        <div class="card stack-3">
+          <h3>Faida Zetu</h3>
+          <ul class="checklist" id="sr-benefits-list"></ul>
+        </div>
+
+        <div class="card stack-2" id="sr-support-card" style="background:var(--brand-accent-soft);border-color:var(--brand-accent-border);">
+          <h3>Need Help?</h3>
+          <p class="text-sm text-secondary" id="sr-support-text">Track every update from pending to completed inside your Customer Dashboard.</p>
+          <a href="find-technician.html" class="btn btn-outline btn-sm mt-2">Browse Technicians</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script type="module" src="/js/pages/request.js"></script>
+</body>
+</html>

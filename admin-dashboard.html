@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Fundi Kijanjani</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <div class="dash-shell" id="admin-shell">
+    <aside class="dash-sidebar" aria-label="Administrator navigation">
+      <div class="dash-user-summary">
+        <div class="dash-role-label">Administrator</div>
+        <div class="dash-user-name" id="ad-user-name">Admin</div>
+      </div>
+      <button type="button" class="dash-nav-btn active" data-tab="overview"><span class="dash-nav-btn-left">Analytics</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="technicians"><span class="dash-nav-btn-left">Technicians</span><span class="dash-count" id="ad-cnt-techs">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="customers"><span class="dash-nav-btn-left">Customers</span><span class="dash-count" id="ad-cnt-custs">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="categories"><span class="dash-nav-btn-left">Categories</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="requests"><span class="dash-nav-btn-left">Service Requests</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="reviews"><span class="dash-nav-btn-left">Reviews</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="reports"><span class="dash-nav-btn-left">Reports & Complaints</span><span class="dash-count" id="ad-cnt-reports">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="settings"><span class="dash-nav-btn-left">Platform Settings</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="logs"><span class="dash-nav-btn-left">Audit Logs</span></button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1 id="ad-page-title">Admin Dashboard</h1>
+          <p class="text-sm text-secondary mt-2">Protected platform administration — permissions enforced by Firestore Security Rules.</p>
+        </div>
+      </div>
+      <div id="ad-content"><div class="card"><span class="spinner"></span> Verifying administrator privileges...</div></div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/admin-dashboard.js"></script>
+</body>
+</html>

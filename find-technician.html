@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find a Technician — Fundi Kijanjani</title>
+  <meta name="description" content="Search registered electronics repair technicians by category, service, region, district, city, availability, and delivery method." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Tafuta Fundi</h1>
+        <p>Search genuine registered technicians across Tanzania. Filter by device category, repair service, location, availability, and service method.</p>
+      </div>
+    </section>
+
+    <div class="container search-layout">
+      <aside class="filter-panel" aria-label="Search filters">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <h2 style="font-size:1.05rem;">Filters</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="filter-reset-btn">Reset</button>
+        </div>
+
+        <div class="field">
+          <label for="f-query">Technician Name or Keyword</label>
+          <input id="f-query" type="search" class="input" placeholder="e.g. name, laptop, screen..." />
+        </div>
+
+        <div class="field">
+          <label for="f-category">Device Category</label>
+          <select id="f-category" class="select">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-service">Specific Repair Service</label>
+          <input id="f-service" type="text" class="input" placeholder="e.g. Data recovery, CCTV..." />
+        </div>
+
+        <div class="field">
+          <label for="f-region">Region</label>
+          <select id="f-region" class="select">
+            <option value="">All Regions</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-district">District</label>
+          <input id="f-district" type="text" class="input" placeholder="e.g. Kinondoni, Ilala..." />
+        </div>
+
+        <div class="field">
+          <label for="f-city">City / Area</label>
+          <input id="f-city" type="text" class="input" placeholder="e.g. Sinza, Arusha CBD..." />
+        </div>
+
+        <div class="field">
+          <label for="f-availability">Availability Status</label>
+          <select id="f-availability" class="select">
+            <option value="">All Statuses</option>
+            <option value="available">Available (Green)</option>
+            <option value="busy">Busy (Orange)</option>
+            <option value="unavailable">Unavailable (Grey)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-method">Service Method</label>
+          <select id="f-method" class="select">
+            <option value="">Any Method</option>
+            <option value="drop_off">Customer Drop-off</option>
+            <option value="home_visit">Technician Home Visit</option>
+            <option value="pickup">Device Pickup</option>
+            <option value="delivery">Device Delivery</option>
+            <option value="remote">Remote Assistance</option>
+          </select>
+        </div>
+
+        <label class="check-item">
+          <input type="checkbox" id="f-verified" />
+          <span>Verified technicians only</span>
+        </label>
+      </aside>
+
+      <section>
+        <div class="results-toolbar">
+          <span class="results-count tabular-nums" id="results-count">Loading technicians...</span>
+          <div class="row-wrap">
+            <label for="f-sort" class="text-sm font-semibold text-secondary">Sort by:</label>
+            <select id="f-sort" class="select" style="width:auto;min-width:190px;">
+              <option value="available">Available First</option>
+              <option value="highest_rated">Highest Rated</option>
+              <option value="most_experienced">Most Experienced</option>
+              <option value="recently_active">Recently Active</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="results-grid" class="tech-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script type="module" src="/js/pages/find.js"></script>
+</body>
+</html>

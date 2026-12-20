@@ -1,0 +1,32 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isImage() {
+      return request.resource != null
+        && request.resource.contentType.matches('image/(jpeg|jpg|png|webp)')
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Technician profile photos: public read, owner write only (max 5 MB, image types only)
+    match /technicians/{techId}/profile/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn() && request.auth.uid == techId && isImage();
+      allow delete: if isSignedIn() && request.auth.uid == techId;
+    }
+
+    // Service request device photos: owner upload, signed-in read via download URL / owner access
+    match /requests/{customerId}/{requestId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == customerId && isImage();
+      allow delete: if isSignedIn() && request.auth.uid == customerId;
+    }
+
+    // Deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

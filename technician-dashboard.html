@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technician Dashboard — Fundi Kijanjani</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <div class="dash-shell">
+    <aside class="dash-sidebar" aria-label="Technician navigation">
+      <div class="dash-user-summary">
+        <div class="dash-role-label">Technician Studio</div>
+        <div class="dash-user-name" id="td-user-name">Loading...</div>
+      </div>
+      <button type="button" class="dash-nav-btn active" data-tab="overview"><span class="dash-nav-btn-left">Overview</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="requests"><span class="dash-nav-btn-left">Service Requests</span><span class="dash-count" id="td-cnt-incoming">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="services"><span class="dash-nav-btn-left">My Services</span><span class="dash-count" id="td-cnt-services">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="profile"><span class="dash-nav-btn-left">Profile & Privacy</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="reviews"><span class="dash-nav-btn-left">Ratings & Reviews</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="notifications"><span class="dash-nav-btn-left">Notifications</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="settings"><span class="dash-nav-btn-left">Account Settings</span></button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1 id="td-page-title">Technician Dashboard</h1>
+          <div class="row-wrap mt-2" id="td-status-strip"></div>
+        </div>
+        <div class="row-wrap">
+          <div class="availability-switch" role="group" aria-label="Availability status">
+            <button type="button" class="avail-btn" data-state="available"><span class="status-dot" style="background:#16a34a;"></span>Available</button>
+            <button type="button" class="avail-btn" data-state="busy"><span class="status-dot" style="background:#ea580c;"></span>Busy</button>
+            <button type="button" class="avail-btn" data-state="unavailable"><span class="status-dot" style="background:#64748b;"></span>Unavailable</button>
+          </div>
+          <a href="#" id="td-public-profile-link" class="btn btn-outline btn-sm">Public Profile</a>
+        </div>
+      </div>
+
+      <div id="td-verify-banner" class="mb-4"></div>
+
+      <div class="dash-stats">
+        <div class="stat-tile"><div class="stat-label">Incoming Requests</div><div class="stat-value" id="td-stat-pending">0</div></div>
+        <div class="stat-tile"><div class="stat-label">Active Repairs</div><div class="stat-value" id="td-stat-active">0</div></div>
+        <div class="stat-tile"><div class="stat-label">Completed Jobs</div><div class="stat-value" id="td-stat-done">0</div></div>
+        <div class="stat-tile"><div class="stat-label">Profile Completion</div><div class="stat-value" id="td-stat-complete">0%</div></div>
+      </div>
+
+      <div id="td-content"><div class="card"><span class="spinner"></span> Loading technician dashboard...</div></div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/tech-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* Responsive Breakpoints — Fundi Kijanjani */
+
+@media (max-width: 1080px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .header-actions .hide-mobile {
+    display: none;
+  }
+
+  .hero {
+    padding: 44px 0 80px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-artwork {
+    max-width: 340px;
+  }
+
+  .hero-title {
+    max-width: none;
+  }
+
+  .steps-grid,
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-layout,
+  .profile-layout,
+  .request-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-header-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .profile-photo-lg {
+    width: 112px;
+    height: 112px;
+    font-size: 2.2rem;
+  }
+
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 60px;
+  }
+
+  .container,
+  .header-inner {
+    padding-inline: 16px;
+  }
+
+  .tech-grid,
+  .search-grid,
+  .form-grid-2,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+
+  .profile-header-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .btn,
+  .input,
+  .select,
+  .icon-btn {
+    min-height: 44px;
+  }
+
+  .tech-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-band {
+    padding: 28px 22px;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

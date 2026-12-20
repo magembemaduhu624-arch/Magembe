@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundi Kijanjani — Find a Technician. Fix Your Device. With Confidence.</title>
+  <meta name="description" content="Connect with registered electronics repair technicians for PC, laptop, mobile phone, printer, TV, networking, CCTV, and data recovery services across Tanzania." />
+  <meta property="og:title" content="Fundi Kijanjani — Electronics Repair Marketplace" />
+  <meta property="og:description" content="Find verified electronics repair technicians near you, check real-time availability, and submit repair requests with confidence." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Fundi Kijanjani · Tanzania Electronics Repair Marketplace</p>
+          <h1 class="hero-title">Una Tatizo na Kifaa Chako? Pata Fundi Sahihi Leo!</h1>
+          <p class="hero-desc">
+            Ungana na mafundi wa kuaminika wa PC, Computer, Simu na vifaa vingine vya kielektroniki karibu nawe.
+          </p>
+          <ul class="hero-checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Tafuta fundi anayepatikana karibu nawe</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Angalia ujuzi, huduma na maoni yaliyothibitishwa</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Omba huduma na fuatilia matengenezo moja kwa moja</li>
+          </ul>
+          <div class="hero-cta-row">
+            <a href="find-technician.html" class="btn btn-primary btn-lg" style="background:#0ea5e9;border-color:#0ea5e9;">Tafuta Fundi</a>
+            <a href="technician-register.html" class="btn btn-outline-light btn-lg">Jisajili Kama Fundi</a>
+          </div>
+        </div>
+        <div class="hero-visual" id="hero-artwork-slot"></div>
+      </div>
+    </section>
+
+    <!-- Prominent Search Widget -->
+    <div class="container hero-search-wrap">
+      <form id="home-search-form" class="search-panel" aria-label="Search for a technician">
+        <div class="search-grid">
+          <div class="field">
+            <label for="home-category">Service Category</label>
+            <select id="home-category" name="category" class="select">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="home-region">Location (Region)</label>
+            <select id="home-region" name="region" class="select">
+              <option value="">All Regions</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="home-availability">Availability</label>
+            <select id="home-availability" name="availability" class="select">
+              <option value="">Any Status</option>
+              <option value="available">Available Now</option>
+              <option value="busy">Busy</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="min-height:42px;">Search</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Featured Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Repair Categories</h2>
+            <p class="section-subtitle">Browse registered electronics repair specialists by device type or technical service.</p>
+          </div>
+          <a href="find-technician.html" class="btn btn-outline btn-sm">View All Technicians</a>
+        </div>
+        <div id="home-categories-grid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How Fundi Kijanjani Works</h2>
+            <p class="section-subtitle">From broken screen to working device in three clear steps.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01.</div>
+            <h3>Search Real Technicians</h3>
+            <p>Filter registered technicians by category, region, live availability status, and repair method — drop-off, home visit, pickup, delivery, or remote.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02.</div>
+            <h3>Compare Profiles & Request</h3>
+            <p>Inspect skills, pricing, working hours, verification status, and verified customer reviews. Submit a service request directly to your chosen fundi.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03.</div>
+            <h3>Track Repair & Review</h3>
+            <p>Follow live repair statuses from diagnosis to completion, message your technician securely, and leave a verified review once the job is done.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Real Technicians -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Registered Technicians</h2>
+            <p class="section-subtitle">Live profiles published directly by real technicians on the platform. No invented listings.</p>
+          </div>
+          <a href="find-technician.html" class="btn btn-outline btn-sm">Browse Directory</a>
+        </div>
+        <div id="home-technicians-grid" class="tech-grid"></div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built for Confidence & Privacy</h2>
+            <p class="section-subtitle">Real marketplace safeguards for both customers and independent technicians.</p>
+          </div>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="category-icon" id="ben-icon-1"></div>
+            <div>
+              <h3>Admin-Verified Credentials</h3>
+              <p>Every technician starts as Pending Review. Only platform administrators can mark an account as Verified.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="category-icon" id="ben-icon-2"></div>
+            <div>
+              <h3>Verified Completed-Job Reviews</h3>
+              <p>Reviews are restricted 1:1 to completed service requests, preventing duplicate or fabricated ratings.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="category-icon" id="ben-icon-3"></div>
+            <div>
+              <h3>Contact & Location Privacy</h3>
+              <p>Technicians control whether their phone number or email address appears publicly, and private workshop addresses stay hidden.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="category-icon" id="ben-icon-4"></div>
+            <div>
+              <h3>Real-Time Status & Pickup Options</h3>
+              <p>Clearly see drop-off, home visit, pickup, delivery, and remote support options before submitting a request.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Reviews / Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Verified Customer Reviews</h2>
+            <p class="section-subtitle">Genuine feedback posted only after completed repairs on Fundi Kijanjani.</p>
+          </div>
+        </div>
+        <div id="home-reviews-container"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Are you a skilled electronics technician?</h2>
+            <p>Create your public profile, publish your services and starting prices, control your live availability, and receive real customer requests.</p>
+          </div>
+          <div class="row-wrap">
+            <a href="technician-register.html" class="btn btn-lg" style="background:#ffffff;color:#0b1f44;">Become a Technician</a>
+            <a href="find-technician.html" class="btn btn-outline-light btn-lg">Find a Technician</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+  <script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard — Fundi Kijanjani</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <div class="dash-shell">
+    <aside class="dash-sidebar" aria-label="Customer navigation">
+      <div class="dash-user-summary">
+        <div class="dash-role-label">Customer Account</div>
+        <div class="dash-user-name" id="cd-user-name">Loading...</div>
+      </div>
+      <button type="button" class="dash-nav-btn active" data-tab="requests"><span class="dash-nav-btn-left">My Requests</span><span class="dash-count" id="cd-cnt-all">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="active"><span class="dash-nav-btn-left">Active Repairs</span><span class="dash-count" id="cd-cnt-active">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="completed"><span class="dash-nav-btn-left">Completed</span><span class="dash-count" id="cd-cnt-done">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="cancelled"><span class="dash-nav-btn-left">Cancelled</span><span class="dash-count" id="cd-cnt-cancel">0</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="reviews"><span class="dash-nav-btn-left">My Reviews</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="notifications"><span class="dash-nav-btn-left">Notifications</span></button>
+      <button type="button" class="dash-nav-btn" data-tab="settings"><span class="dash-nav-btn-left">Profile & Settings</span></button>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1 id="cd-page-title">My Service Requests</h1>
+          <p class="text-sm text-secondary mt-2">Track repairs, communicate with technicians, and leave verified reviews.</p>
+        </div>
+        <a href="service-request.html" class="btn btn-primary">New Service Request</a>
+      </div>
+
+      <div class="dash-stats">
+        <div class="stat-tile"><div class="stat-label">Total Requests</div><div class="stat-value" id="cd-stat-total">0</div></div>
+        <div class="stat-tile"><div class="stat-label">Active Repairs</div><div class="stat-value" id="cd-stat-active">0</div></div>
+        <div class="stat-tile"><div class="stat-label">Completed</div><div class="stat-value" id="cd-stat-done">0</div></div>
+        <div class="stat-tile"><div class="stat-label">Reviews Written</div><div class="stat-value" id="cd-stat-reviews">0</div></div>
+      </div>
+
+      <div id="cd-content"><div class="card"><span class="spinner"></span> Loading dashboard...</div></div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/cust-dashboard.js"></script>
+</body>
+</html>
